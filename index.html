@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AI Agent App</title>
+<style>
+body{font-family:Arial;max-width:700px;margin:30px auto;padding:20px;background:#f4f6fb}
+.box{background:white;padding:20px;border-radius:12px}
+input{width:100%;padding:12px;margin:10px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
+button{background:#7c3aed;color:white;border:none;padding:12px 20px;border-radius:8px;cursor:pointer}
+.msg{background:#eef2ff;padding:12px;border-radius:8px;margin:10px 0}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>🤖 AI Agent</h1>
+<p>Try: <b>calculate 25*4</b> | <b>time</b> | <b>date</b> | <b>todo buy milk</b> | <b>joke</b></p>
+<input id="q" placeholder="Ask the agent...">
+<button onclick="run()">Run Agent</button>
+<div id="out"></div>
+</div>
+<script>
+let todos=[];
+function run(){
+let q=document.getElementById('q').value.toLowerCase();
+let tool='',ans='';
+if(q.includes('calculate')){
+tool='Calculator Tool 🧮';
+let exp=q.replace('calculate','').trim();
+try{ans=exp+' = '+eval(exp);}catch{ans='Invalid calculation';}
+}
+else if(q.includes('time')){
+tool='Clock Tool 🕐';ans=new Date().toLocaleTimeString();
+}
+else if(q.includes('date')){
+tool='Calendar Tool 📅';ans=new Date().toDateString();
+}
+else if(q.includes('todo')){
+tool='Todo Tool ✅';
+let task=q.replace('todo','').trim();todos.push(task);
+ans='Added: '+task+'<br>All Todos: '+todos.join(', ');
+}
+else if(q.includes('joke')){
+tool='Joke Tool 😄';ans='Why do programmers prefer dark mode? Because light attracts bugs!';
+}
+else{
+tool='Chat Tool 💬';ans='I am an AI Agent. I can calculate, tell time/date, save todos, and tell jokes.';
+}
+document.getElementById('out').innerHTML='<div class="msg"><b>Agent Thinking:</b> I will use '+tool+'<br><br><b>Answer:</b> '+ans+'</div>';
+}
+</script>
+</body>
+</html>
